@@ -16,45 +16,53 @@ function listToSentence(items: string[]) {
   return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 }
 
-/* A profile written as code, built from the real content. */
-function CodeCard() {
-  const variable = site.name.split(" ").at(-1)!.toLowerCase();
-  const stack = projects[0]?.stack.slice(0, 3) ?? [];
-  const learning = journey[0]?.source;
-  const str = (v: string) => <span className="text-cyan">&quot;{v}&quot;</span>;
-  const key = (k: string) => <span className="text-violet">{k}</span>;
+/* A short profile summary, built from the real content. */
+function ProfileCard() {
+  const stack = projects[0]?.stack.filter((t) => t !== "Render").slice(0, 3) ?? [];
+  const rows: { label: string; value: React.ReactNode }[] = [
+    { label: "Role", value: site.role },
+    { label: "Based in", value: site.location },
+    ...(site.training ? [{ label: "Training", value: site.training }] : []),
+    {
+      label: "Core stack",
+      value: (
+        <span className="flex flex-wrap justify-end gap-1.5">
+          {stack.map((t) => (
+            <span key={t} className="rounded-full border border-edge bg-white/[0.04] px-2.5 py-0.5 text-[13px]">
+              {t}
+            </span>
+          ))}
+        </span>
+      ),
+    },
+    {
+      label: "Availability",
+      value: (
+        <span className="inline-flex items-center gap-2">
+          <span className={`h-2 w-2 rounded-full ${site.available ? "bg-emerald-400 shadow-[0_0_10px_2px_rgba(52,211,153,0.6)]" : "bg-quiet"}`} />
+          {site.available ? "Open to opportunities" : "Not available"}
+        </span>
+      ),
+    },
+  ];
 
   return (
-    <div className="glow-border rounded-2xl border border-edge bg-[#0b0d18]/90 text-[13px] leading-7 shadow-2xl shadow-black/60 backdrop-blur-xl sm:text-sm">
-      <div className="flex items-center gap-2 border-b border-edge px-5 py-3">
-        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-        <span className="ml-3 text-xs text-quiet">profile.ts</span>
-      </div>
-      <pre className="overflow-x-auto px-5 py-5 font-mono">
-        <code>
-          <span className="text-quiet">const</span> {variable} = {"{"}
-          {"\n  "}
-          {key("role")}: {str(site.role.replace(/^Aspiring /, ""))},{"\n  "}
-          {key("location")}: {str(site.location)},{"\n"}
-          {learning && (
-            <>
-              {"  "}
-              {key("learning")}: {str(learning)},{"\n"}
-            </>
-          )}
-          {"  "}
-          {key("stack")}: [{stack.map((s, i) => (
-            <span key={s}>
-              {str(s)}
-              {i < stack.length - 1 ? ", " : ""}
-            </span>
-          ))}],{"\n  "}
-          {key("openToWork")}: <span className="text-white">{String(site.available)}</span>,{"\n"}
-          {"}"};
-        </code>
-      </pre>
+    <div className="glow-border rounded-2xl border border-edge bg-[#0b0d18]/80 p-6 shadow-2xl shadow-black/50 backdrop-blur-xl sm:p-7">
+      <h2 className="text-lg font-medium">At a glance</h2>
+      <dl className="mt-4">
+        {rows.map((r) => (
+          <div key={r.label} className="flex items-center justify-between gap-6 border-b border-edge py-3.5 last:border-0">
+            <dt className="shrink-0 text-sm text-quiet">{r.label}</dt>
+            <dd className="text-right text-[15px]">{r.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <a
+        href={`mailto:${site.email}`}
+        className="btn-primary mt-5 block rounded-full py-3 text-center text-sm font-semibold"
+      >
+        Email me
+      </a>
     </div>
   );
 }
@@ -133,7 +141,7 @@ export default function Home() {
             </div>
           </div>
           <div className="rise rise-4 lg:col-span-5">
-            <CodeCard />
+            <ProfileCard />
           </div>
         </section>
 
@@ -153,7 +161,7 @@ export default function Home() {
         <section className="py-24">
           <SectionHeading
             title="What I do"
-            lead="I work across the whole stack, from the screen people use to the data behind it."
+            lead="I work across the whole stack, from the interfaces people use to the APIs and data behind them."
           />
           <div className="grid gap-4 md:grid-cols-3">
             {services.map((s) => (
@@ -290,11 +298,11 @@ export default function Home() {
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-64 w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/25 blur-3xl" />
             <div className="relative">
               <h2 className="gradient-text mx-auto max-w-xl pb-1 text-4xl font-medium tracking-tight sm:text-5xl">
-                Let&apos;s build something together
+                Let&apos;s work together
               </h2>
               <p className="mx-auto mt-4 max-w-md text-lg leading-relaxed text-quiet">
-                I&apos;m looking for opportunities to learn and contribute on a real team. Email is the
-                quickest way to reach me.
+                I&apos;m open to junior developer roles, internships and freelance projects. If you have
+                an opportunity in mind or would like to connect, I&apos;d be glad to hear from you.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <a href={`mailto:${site.email}`} className="btn-primary rounded-full px-6 py-3 text-sm font-semibold">

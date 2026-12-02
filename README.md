@@ -1,5 +1,7 @@
 # Abdulganiyu Afeez — Portfolio
 
+**Live site:** https://abdulganiyu-afeez.vercel.app
+
 Personal portfolio of Abdulganiyu Afeez, an aspiring full stack software developer based in Lagos, Nigeria.
 
 Built with [Next.js](https://nextjs.org), TypeScript and Tailwind CSS.

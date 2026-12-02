@@ -1,88 +1,148 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #ffffff;
-  --ink: #000000;
-  --quiet: #5b6470;
-  --rule: #dfe2e6;
-  --cobalt: #1f3bff;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #000000;
-    --ink: #ffffff;
-    --quiet: #9aa3ae;
-    --rule: #2a2e33;
-    --cobalt: #8ea0ff;
-  }
+  --void: #06070d;
+  --ink: #edeef5;
+  --quiet: #9097ad;
+  --edge: rgba(255, 255, 255, 0.09);
+  --glass: rgba(255, 255, 255, 0.035);
+  --violet: #a78bfa;
+  --cyan: #22d3ee;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
+  --color-void: var(--void);
   --color-ink: var(--ink);
   --color-quiet: var(--quiet);
-  --color-rule: var(--rule);
-  --color-cobalt: var(--cobalt);
-  --font-sans: var(--font-archivo);
+  --color-edge: var(--edge);
+  --color-glass: var(--glass);
+  --color-violet: var(--violet);
+  --color-cyan: var(--cyan);
+  --font-sans: var(--font-space);
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--paper);
+  background: var(--void);
   color: var(--ink);
-  font-feature-settings: "ss01", "kern";
 }
 
 ::selection {
-  background: var(--cobalt);
-  color: #fff;
+  background: var(--violet);
+  color: var(--void);
 }
 
 :focus-visible {
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--cyan);
   outline-offset: 3px;
+  border-radius: 6px;
 }
 
-/* The display name: Archivo at full width, heavy, tight. */
-.display {
-  font-stretch: 125%;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 0.94;
+/* ── Background: faint grid fading out from the top, plus two glows ── */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(600px 400px at 15% -5%, rgba(139, 92, 246, 0.28), transparent 70%),
+    radial-gradient(500px 380px at 90% 10%, rgba(34, 211, 238, 0.16), transparent 70%),
+    var(--void);
+}
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
 }
 
-/* One orchestrated moment: the name wipes in, line by line. */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    animation: reveal 0.9s cubic-bezier(0.7, 0, 0.2, 1) both;
+/* ── Gradient text and glass surfaces ── */
+.gradient-text {
+  background: linear-gradient(100deg, #ffffff 10%, var(--violet) 55%, var(--cyan) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* A 1px gradient border, drawn with a mask so the inside stays glass. */
+.glow-border {
+  position: relative;
+}
+.glow-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.7), rgba(34, 211, 238, 0.15) 45%, rgba(34, 211, 238, 0.6));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.btn-primary {
+  background: linear-gradient(100deg, var(--violet), var(--cyan));
+  color: #06070d;
+  box-shadow: 0 0 0 0 rgba(139, 92, 246, 0);
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+.btn-primary:hover {
+  box-shadow: 0 8px 32px -6px rgba(139, 92, 246, 0.6);
+  transform: translateY(-1px);
+}
+
+/* ── Motion ── */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
   }
-  .reveal-2 {
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee 32s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  .rise {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .rise-2 {
     animation-delay: 0.12s;
   }
-  .reveal-bar {
-    transform-origin: left;
-    animation: bar 0.8s cubic-bezier(0.7, 0, 0.2, 1) 0.5s both;
+  .rise-3 {
+    animation-delay: 0.24s;
   }
-}
-
-@keyframes reveal {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes bar {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
+  .rise-4 {
+    animation-delay: 0.36s;
   }
 }

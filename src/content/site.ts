@@ -71,6 +71,24 @@ export const journey: Milestone[] = [
   },
 ];
 
+export const services: { title: string; detail: string; tools: string[] }[] = [
+  {
+    title: "Frontend",
+    detail: "Responsive, accessible interfaces that feel fast and are easy to use.",
+    tools: ["React", "TypeScript", "JavaScript"],
+  },
+  {
+    title: "Backend",
+    detail: "APIs and server logic that connect the interface to real data.",
+    tools: ["Node.js", "Express", "Python", "Go"],
+  },
+  {
+    title: "Databases & deployment",
+    detail: "Designing data models and shipping projects to the web.",
+    tools: ["PostgreSQL", "Git", "Render"],
+  },
+];
+
 export const skills: { group: string; items: string[] }[] = [
   { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "Go"] },
   { group: "Backend", items: ["Node.js", "Express", "PostgreSQL"] },

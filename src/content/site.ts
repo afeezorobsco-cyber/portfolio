@@ -9,6 +9,7 @@ export const site = {
   location: "Lagos, Nigeria",
   available: true, // shows the "Open to work" indicator
   email: "afeezorobsco@gmail.com",
+  photo: "/afeez-avatar.jpg", // in /public. Leave empty to hide.
   intro:
     "I'm learning to build complete web applications, from clean, accessible interfaces to the APIs and databases behind them. I enjoy turning ideas into working products and getting better with every project I ship.",
   socials: [

@@ -1,4 +1,5 @@
 import { journey, projects, services, site, skills } from "@/content/site";
+import Image from "next/image";
 import { CopyEmail } from "./copy-email";
 
 function SectionHeading({ title, lead }: { title: string; lead?: string }) {
@@ -24,7 +25,7 @@ function CodeCard() {
   const key = (k: string) => <span className="text-violet">{k}</span>;
 
   return (
-    <div className="glass glow-border rounded-2xl text-[13px] leading-7 sm:text-sm">
+    <div className="glow-border rounded-2xl border border-edge bg-[#0b0d18]/90 text-[13px] leading-7 shadow-2xl shadow-black/60 backdrop-blur-xl sm:text-sm">
       <div className="flex items-center gap-2 border-b border-edge px-5 py-3">
         <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
         <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
@@ -85,12 +86,27 @@ export default function Home() {
         {/* Hero */}
         <section className="grid items-center gap-12 pb-20 pt-20 sm:pt-28 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            {site.available && (
-              <p className="rise glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm text-quiet">
-                <span className="h-2 w-2 rounded-full bg-cyan shadow-[0_0_12px_2px_rgba(34,211,238,0.7)]" />
-                Open to new opportunities
-              </p>
-            )}
+            <div className="rise flex items-center gap-4">
+              {site.photo && (
+                <div className="relative shrink-0 rounded-full bg-gradient-to-br from-violet to-cyan p-[2px] shadow-[0_0_24px_-4px_rgba(167,139,250,0.7)]">
+                  <Image
+                    src={site.photo}
+                    alt={`Portrait of ${site.name}`}
+                    width={600}
+                    height={600}
+                    priority
+                    sizes="72px"
+                    className="h-16 w-16 rounded-full border-2 border-void object-cover sm:h-[72px] sm:w-[72px]"
+                  />
+                </div>
+              )}
+              {site.available && (
+                <p className="glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm text-quiet">
+                  <span className="h-2 w-2 rounded-full bg-cyan shadow-[0_0_12px_2px_rgba(34,211,238,0.7)]" />
+                  Open to new opportunities
+                </p>
+              )}
+            </div>
             <h1 className="rise rise-2 gradient-text mt-6 pb-1 text-5xl font-medium leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
               {site.name}
             </h1>

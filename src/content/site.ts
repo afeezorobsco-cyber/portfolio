@@ -24,6 +24,7 @@ export type Project = {
   stack: string[];
   live?: string;
   source?: string;
+  flow?: { step: string; detail: string }[]; // optional: how the product works, in order
 };
 
 export const projects: Project[] = [
@@ -33,6 +34,12 @@ export const projects: Project[] = [
     description:
       "A healthcare platform where patients consult with doctors online. Doctors can refer patients to a specialist or send them to a lab for tests, and patients return with their results for a follow-up consultation, keeping the whole care journey in one place.",
     stack: ["React", "Node.js", "PostgreSQL", "Render"],
+    flow: [
+      { step: "Consult", detail: "A patient meets a doctor online." },
+      { step: "Refer", detail: "The doctor refers them to a specialist or a lab." },
+      { step: "Test", detail: "The patient gets tested and receives results." },
+      { step: "Follow up", detail: "The doctor reviews the results with the patient." },
+    ],
     live: "https://docforum.github.io/docforum-web/#/",
     source: "https://github.com/DocForum/docforum-web",
   },

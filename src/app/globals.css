@@ -1,32 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafaf9;
-  --foreground: #1c1917;
-  --muted: #78716c;
-  --line: #e7e5e4;
-  --accent: #2f5d50;
+  --paper: #ffffff;
+  --ink: #000000;
+  --quiet: #5b6470;
+  --rule: #dfe2e6;
+  --cobalt: #1f3bff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0c0c0b;
-    --foreground: #e7e5e4;
-    --muted: #8a8580;
-    --line: #262524;
-    --accent: #8fc1ae;
+    --paper: #000000;
+    --ink: #ffffff;
+    --quiet: #9aa3ae;
+    --rule: #2a2e33;
+    --cobalt: #8ea0ff;
   }
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-serif);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-quiet: var(--quiet);
+  --color-rule: var(--rule);
+  --color-cobalt: var(--cobalt);
+  --font-sans: var(--font-archivo);
 }
 
 html {
@@ -34,28 +32,57 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--paper);
+  color: var(--ink);
+  font-feature-settings: "ss01", "kern";
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--background);
+  background: var(--cobalt);
+  color: #fff;
 }
 
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+/* The display name: Archivo at full width, heavy, tight. */
+.display {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+}
+
+/* One orchestrated moment: the name wipes in, line by line. */
 @media (prefers-reduced-motion: no-preference) {
-  .fade-up {
-    animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  .reveal {
+    animation: reveal 0.9s cubic-bezier(0.7, 0, 0.2, 1) both;
+  }
+  .reveal-2 {
+    animation-delay: 0.12s;
+  }
+  .reveal-bar {
+    transform-origin: left;
+    animation: bar 0.8s cubic-bezier(0.7, 0, 0.2, 1) 0.5s both;
   }
 }
 
-@keyframes fade-up {
+@keyframes reveal {
   from {
-    opacity: 0;
-    transform: translateY(8px);
+    clip-path: inset(0 100% 0 0);
   }
   to {
-    opacity: 1;
-    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }

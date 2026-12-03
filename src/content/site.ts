@@ -5,16 +5,16 @@
 
 export const site = {
   name: "Abdulganiyu Afeez",
-  role: "Junior Full Stack Developer",
+  role: "Entry-level Full Stack Developer",
   location: "Lagos, Nigeria",
   available: true, // shows the "Open to work" indicator
   email: "afeezorobsco@gmail.com",
   photo: "/afeez-avatar.jpg", // in /public. Leave empty to hide.
   intro:
-    "Full stack developer building reliable web applications with TypeScript, React, Node.js and PostgreSQL. My background in finance and product management means I build with the business goal and the end user in mind, not just the code.",
+    "Entry-level full stack developer building reliable web applications with TypeScript, React, Node.js and PostgreSQL. My background in finance and product management means I build with the business goal and the end user in mind, not just the code.",
   training: "Full Stack Programme, TS Academy", // shown in the "At a glance" card
   socials: [{ label: "GitHub", href: "https://github.com/afeezorobsco-cyber" }],
-  resumeUrl: "", // e.g. "/resume.pdf" — put the file in /public. Leave empty to hide.
+  resumeUrl: "/Abdulganiyu_Afeez_CV.pdf", // in /public (web copy, no phone number). Leave empty to hide.
 };
 
 export type Project = {

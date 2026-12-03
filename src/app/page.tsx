@@ -61,12 +61,23 @@ function ProfileCard() {
           </div>
         ))}
       </dl>
-      <a
-        href={`mailto:${site.email}`}
-        className="btn-primary mt-5 block rounded-full py-3 text-center text-sm font-semibold"
-      >
-        Email me
-      </a>
+      <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
+        <a
+          href={`mailto:${site.email}`}
+          className="btn-primary rounded-full py-3 text-center text-sm font-semibold"
+        >
+          Email me
+        </a>
+        {site.resumeUrl && (
+          <a
+            href={site.resumeUrl}
+            download
+            className="rounded-full border border-edge py-3 text-center text-sm font-medium transition-colors hover:border-violet/60"
+          >
+            Download CV
+          </a>
+        )}
+      </div>
     </div>
   );
 }
@@ -141,6 +152,15 @@ export default function Home() {
                   className="glass rounded-full px-6 py-3 text-sm font-medium hover:border-violet/60"
                 >
                   GitHub profile
+                </a>
+              )}
+              {site.resumeUrl && (
+                <a
+                  href={site.resumeUrl}
+                  download
+                  className="glass rounded-full px-6 py-3 text-sm font-medium hover:border-violet/60"
+                >
+                  Download CV
                 </a>
               )}
             </div>
@@ -394,7 +414,7 @@ export default function Home() {
                 Let&apos;s work together
               </h2>
               <p className="mx-auto mt-4 max-w-md text-lg leading-relaxed text-quiet">
-                I&apos;m open to junior developer roles, internships and freelance projects. If you have
+                I&apos;m open to entry-level developer roles, internships and freelance projects. If you have
                 an opportunity in mind or would like to connect, I&apos;d be glad to hear from you.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">

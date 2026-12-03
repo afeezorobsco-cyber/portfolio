@@ -1,4 +1,4 @@
-import { journey, projects, services, site, skills } from "@/content/site";
+import { journey, openSource, projects, services, site, skills } from "@/content/site";
 import Image from "next/image";
 import { CopyEmail } from "./copy-email";
 
@@ -34,6 +34,10 @@ function ProfileCard() {
           ))}
         </span>
       ),
+    },
+    {
+      label: "Open source",
+      value: `${openSource.summary.prs} merged PRs, ${openSource.summary.projects} projects`,
     },
     {
       label: "Availability",
@@ -82,7 +86,8 @@ export default function Home() {
           </a>
           <nav aria-label="Sections" className="flex items-center gap-1 text-sm text-quiet">
             <a href="#work" className="hidden rounded-full px-3 py-1.5 hover:text-ink sm:block">Work</a>
-            <a href="#journey" className="hidden rounded-full px-3 py-1.5 hover:text-ink sm:block">Journey</a>
+            <a href="#open-source" className="hidden rounded-full px-3 py-1.5 hover:text-ink sm:block">Open source</a>
+            <a href="#journey" className="hidden rounded-full px-3 py-1.5 hover:text-ink md:block">Background</a>
             <a href="#contact" className="btn-primary rounded-full px-4 py-1.5 font-medium">
               Contact
             </a>
@@ -191,11 +196,28 @@ export default function Home() {
                   className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-violet/20 blur-3xl"
                 />
                 <div className="relative">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h3 className="text-3xl font-medium tracking-tight sm:text-4xl">{p.title}</h3>
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <h3 className="text-3xl font-medium tracking-tight sm:text-4xl">{p.title}</h3>
+                      {p.role && <p className="mt-1 text-cyan">{p.role}</p>}
+                    </div>
                     <span className="rounded-full border border-edge px-3 py-1 text-xs text-quiet">{p.year}</span>
                   </div>
                   <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-quiet">{p.description}</p>
+
+                  {p.stats && (
+                    <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+                      {p.stats.map((st) => (
+                        <div key={st.label}>
+                          <dt className="sr-only">{st.label}</dt>
+                          <dd>
+                            <span className="gradient-text text-3xl font-medium tabular-nums">{st.value}</span>
+                            <span className="ml-2 text-sm text-quiet">{st.label}</span>
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
 
                   {p.flow && (
                     <ol aria-label={`How ${p.title} works`} className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
@@ -216,6 +238,35 @@ export default function Home() {
                         </li>
                       ))}
                     </ol>
+                  )}
+
+                  {p.parts && (
+                    <div className="mt-12">
+                      <h4 className="text-lg font-medium">What I built</h4>
+                      <ul className="mt-4 grid gap-3 md:grid-cols-3">
+                        {p.parts.map((part) => (
+                          <li key={part.name}>
+                            <a
+                              href={part.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="block h-full rounded-2xl border border-edge bg-white/[0.02] p-5 transition-colors hover:border-violet/50"
+                            >
+                              <span className="font-medium">{part.name}</span>
+                              <span className="mt-1.5 block text-[15px] leading-snug text-quiet">{part.detail}</span>
+                              <span className="mt-3 block text-sm text-violet">View repository</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {p.challenge && (
+                    <div className="mt-8 rounded-2xl border-l-2 border-cyan bg-cyan/[0.04] p-5 sm:p-6">
+                      <h4 className="font-medium">A technical challenge</h4>
+                      <p className="mt-2 max-w-[75ch] leading-relaxed text-quiet">{p.challenge}</p>
+                    </div>
                   )}
 
                   <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
@@ -239,6 +290,7 @@ export default function Home() {
                       )}
                     </div>
                   </div>
+                  {p.note && <p className="mt-6 text-sm text-quiet">{p.note}</p>}
                   <p className="sr-only">Built with {listToSentence(p.stack)}.</p>
                 </div>
               </article>
@@ -246,10 +298,51 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Journey + Toolkit */}
+        {/* Open source */}
+        <section id="open-source" className="scroll-mt-28 pb-24">
+          <SectionHeading
+            title="Open source"
+            lead={`${openSource.summary.prs} merged pull requests across ${openSource.summary.projects} projects in the ${openSource.summary.ecosystem} ecosystem, in Rust, Go, TypeScript and Python.`}
+          />
+          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {openSource.highlights.map((h) => (
+              <li key={h.name}>
+                <a
+                  href={h.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="glass flex h-full flex-col rounded-2xl p-6 transition-colors hover:border-violet/40"
+                >
+                  <span className="flex items-baseline justify-between gap-3">
+                    <span className="text-lg font-medium">{h.name}</span>
+                    <span className="shrink-0 text-sm text-quiet">{h.language}</span>
+                  </span>
+                  <span className="mt-2 flex-1 leading-relaxed text-quiet">{h.detail}</span>
+                  <span className="mt-4 text-sm text-cyan">
+                    {h.prs} merged {h.prs === 1 ? "PR" : "PRs"}
+                  </span>
+                </a>
+              </li>
+            ))}
+            <li>
+              <a
+                href={openSource.allHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glow-border flex h-full min-h-40 flex-col items-start justify-end rounded-2xl bg-gradient-to-br from-violet/15 to-cyan/10 p-6"
+              >
+                <span className="gradient-text text-4xl font-medium tabular-nums">{openSource.summary.prs}</span>
+                <span className="mt-1 text-lg font-medium">See all merged pull requests</span>
+                <span className="text-sm text-quiet">on GitHub</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        {/* Background + Toolkit */}
         <section id="journey" className="grid scroll-mt-28 gap-16 pb-24 lg:grid-cols-2 lg:gap-12">
           <div>
-            <SectionHeading title="Learning journey" />
+            <SectionHeading title="Experience & education" />
             <ol className="relative space-y-8 border-l border-edge pl-8">
               {journey.map((m) => (
                 <li key={m.title + m.period} className="relative">

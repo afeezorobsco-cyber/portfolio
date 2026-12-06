@@ -144,6 +144,12 @@ export const journey: Milestone[] = [
       "Structured training in modern full stack development, covering frontend frameworks, backend APIs, databases and deployment. I apply what I learn directly to real projects such as Docforum.",
   },
   {
+    period: "Present",
+    title: "Software Development",
+    source: "Learn2earn.org",
+    summary: "Software development learning and practice alongside my full stack training.",
+  },
+  {
     period: "Jun – Dec 2025",
     title: "Product Management Intern",
     source: "JKAMZ Tech Solution",

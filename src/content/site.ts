@@ -163,6 +163,13 @@ export const journey: Milestone[] = [
     summary: "Product innovation, design, strategy, governance and growth.",
   },
   {
+    period: "Aug 2018 – Jul 2019",
+    title: "Financial Assistant II (NYSC)",
+    source: "Niger State Rural Access & Mobility Project (NG-RAMP II)",
+    summary:
+      "Assisted with payroll processing, financial documentation and tax payment schedules, and supported the preparation of monthly and annual financial reports.",
+  },
+  {
     period: "2014 – 2018",
     title: "B.Sc. Finance, Second Class Upper",
     source: "Kwara State University, Malete",
